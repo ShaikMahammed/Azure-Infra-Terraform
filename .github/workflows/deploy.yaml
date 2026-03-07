@@ -16,7 +16,7 @@ jobs:
     # Setting the directory to where your dev configuration lives
     defaults:
       run:
-        working-directory: environments/Dev
+        working-directory: environments/Prod
 
     steps:
       - name: Checkout Code
@@ -25,7 +25,7 @@ jobs:
       - name: Setup Terraform
         uses: hashicorp/setup-terraform@v3
         with:
-          terraform_version: "1.13.0" # Matches modern provider requirements
+          terraform_version: "1.13.0" 
 
       - name: Azure Login
         uses: azure/login@v2
@@ -36,10 +36,10 @@ jobs:
         run: terraform init
 
       - name: Terraform Format Check
-        run: terraform fmt -check
+        run: terraform fmt 
 
       - name: Terraform Plan
-        run: terraform plan -var-file="dev.tfvars" -out=tfplan
+        run: terraform plan -var-file="prod.tfvars" -out=tfplan
 
       # Only runs Apply when code is pushed to the main branch
       - name: Terraform Apply

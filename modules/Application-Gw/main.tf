@@ -36,7 +36,7 @@ resource "azurerm_application_gateway" "appgw" {
     name                          = "appgw_frontendIp" # New unique name
     subnet_id                     = var.appgw_subnet_id
     private_ip_address_allocation = "Static"
-    private_ip_address            = "10.1.2.10" 
+    private_ip_address            = "10.10.2.10" 
   }
   backend_address_pool {
     name = "backend-address-pool"
