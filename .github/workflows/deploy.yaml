@@ -1,4 +1,4 @@
-name: Terraform Deploy
+name: "Terraform Deploy"
 
 on:
   push:
@@ -7,13 +7,21 @@ on:
 
 jobs:
   terraform:
+    name: "Cleanup Dev and Deploy Prod"
     runs-on: ubuntu-latest
+    
+    defaults:
+      run:
+        working-directory: environments/Dev
+
     steps:
       - name: Checkout Code
         uses: actions/checkout@v4
 
       - name: Setup Terraform
         uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: "1.7.0"
 
       - name: Azure Login
         uses: azure/login@v2
@@ -22,12 +30,7 @@ jobs:
 
       - name: Terraform Init
         run: terraform init
-        working-directory: ./environments/Dev
 
-      - name: Terraform Plan
-        run: terraform plan -var-file="dev.tfvars"
-        working-directory: ./environments/Dev
-
-      - name: Terraform Apply
-        run: terraform apply -auto-approve -var-file="dev.tfvars"
-        working-directory: ./environments/Dev
+      #  Destroy the existing Dev infrastructure
+      - name: Terraform Destroy Dev
+        run: terraform destroy -auto-approve -var-file="dev.tfvars"
