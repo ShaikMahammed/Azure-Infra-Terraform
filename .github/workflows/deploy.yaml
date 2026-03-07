@@ -35,13 +35,6 @@ jobs:
       - name: Terraform Init
         run: terraform init
 
-      - name: Terraform Format Check
-        run: terraform fmt 
-
-      - name: Terraform Plan
-        run: terraform plan -var-file="prod.tfvars" -out=tfplan
-
-      # Only runs Apply when code is pushed to the main branch
-      - name: Terraform Apply
-        if: github.ref == 'refs/heads/main' && github.event_name == 'push'
-        run: terraform apply -auto-approve tfplan
+      # Update this step to target prod.tfvars for destruction
+      - name: Terraform Destroy Prod
+        run: terraform destroy -auto-approve -var-file="prod.tfvars"
